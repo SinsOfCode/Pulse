@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PULSE — What happens now</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="mobile-header">
+      <button class="icon-btn" id="menuBtn">☰</button>
+      <h1>PULSE</h1>
+      <button class="icon-btn" id="openSettingsBtn">⚙</button>
+    </header>
+
+    <main class="layout">
+      <aside class="left-sidebar" id="leftSidebar">
+        <div class="wordmark">PULSE</div>
+        <nav class="nav-links">
+          <button class="nav-item active">🏠 Home</button>
+          <button class="nav-item">🔴 Live</button>
+          <button class="nav-item">🧭 Explore</button>
+          <button class="nav-item">🔔 Notifications <span class="badge" id="notificationBadge">0</span></button>
+          <button class="nav-item">✉️ Messages</button>
+          <button class="nav-item">👤 Profile</button>
+          <button class="nav-item" id="settingsBtn">⚙ Settings</button>
+        </nav>
+        <button class="create-btn" id="createMomentOpen">+ Create Moment</button>
+        <div class="user-chip">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120" alt="avatar" />
+          <div>
+            <p class="name">Alex Carter</p>
+            <p class="handle">@alexc</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="center-feed" id="feedRoot">
+        <div class="connection-state" id="connectionState">Connected</div>
+
+        <div class="compose-prompt" id="createMomentInline">What's happening now?</div>
+
+        <div class="new-content" id="newContentIndicator" hidden>1 new moment</div>
+
+        <div class="feed" id="feed"></div>
+      </section>
+
+      <aside class="right-sidebar">
+        <section class="panel">
+          <h2>Search</h2>
+          <input class="search" type="text" placeholder="Search @username" />
+        </section>
+
+        <section class="panel" id="activeUsersPanel">
+          <h2>Active now <span id="onlineCount">0</span></h2>
+          <ul id="activeUsers"></ul>
+        </section>
+
+        <section class="panel mini-browser" id="miniBrowserPanel">
+          <div class="mini-browser-top">
+            <h2>Mini Browser</h2>
+            <button class="icon-btn" id="toggleBrowser">Hide</button>
+          </div>
+          <div class="mini-browser-controls">
+            <input id="browserUrl" type="url" placeholder="https://duckduckgo.com" />
+            <button id="loadBrowserUrl">Go</button>
+          </div>
+          <iframe
+            id="browserFrame"
+            title="Mini browser"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
+            src="https://duckduckgo.com"
+          ></iframe>
+          <p class="hint">Some websites block embedding. Use the URL bar to try another.</p>
+        </section>
+      </aside>
+    </main>
+
+    <nav class="mobile-bottom-nav">
+      <button>🏠</button>
+      <button>🔎</button>
+      <button class="center-create" id="createMomentMobile">＋</button>
+      <button>🔔</button>
+      <button>✉️</button>
+    </nav>
+
+    <dialog id="composerModal">
+      <form method="dialog" class="composer">
+        <div class="composer-head">
+          <h3>Create moment</h3>
+          <button value="cancel" class="icon-btn">✕</button>
+        </div>
+        <textarea id="momentText" maxlength="500" placeholder="What's happening now?"></textarea>
+        <div class="composer-foot">
+          <span id="charCounter">0 / 500</span>
+          <button id="postMomentBtn" value="default">Post</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settingsModal">
+      <form method="dialog" class="settings">
+        <div class="composer-head">
+          <h3>Settings</h3>
+          <button class="icon-btn">✕</button>
+        </div>
+        <div class="settings-grid" id="settingsGrid"></div>
+      </form>
+    </dialog>
+
+    <template id="momentTemplate">
+      <article class="moment-card">
+        <div class="moment-head">
+          <img class="avatar" alt="avatar" />
+          <div>
+            <p class="display"></p>
+            <p class="meta"></p>
+          </div>
+        </div>
+        <p class="moment-text"></p>
+        <div class="engagement">
+          <button class="pulse-btn">♡ <span>0</span></button>
+          <button class="reply-btn">💬 Reply</button>
+          <button class="copy-btn">📋 Copy</button>
+          <span class="stamp"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
